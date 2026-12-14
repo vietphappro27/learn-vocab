@@ -1,0 +1,20 @@
+# OS & Editors
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Backend (Maven / Java)
+backend/target/
+*.log
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
