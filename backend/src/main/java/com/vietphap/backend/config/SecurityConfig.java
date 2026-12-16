@@ -2,6 +2,8 @@ package com.vietphap.backend.config;
 
 import com.vietphap.backend.exception.ErrorCode;
 import com.vietphap.backend.model.dto.response.ErrorResponse;
+import com.vietphap.backend.security.JwtAuthenticationFilter;
+import com.vietphap.backend.security.JwtService;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -18,6 +20,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import tools.jackson.databind.ObjectMapper;
 
 @Configuration
@@ -26,7 +29,11 @@ import tools.jackson.databind.ObjectMapper;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper objectMapper) throws Exception {
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            ObjectMapper objectMapper,
+            JwtService jwtService
+    ) throws Exception {
         // shortcut: csrf disabled for stateless skeleton, add CSRF protection when cookie-based auth is implemented
         return http
                 .csrf(AbstractHttpConfigurer::disable)
@@ -42,6 +49,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/health", "/actuator/health").permitAll()
                         .anyRequest().authenticated()
                 )
+                .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
