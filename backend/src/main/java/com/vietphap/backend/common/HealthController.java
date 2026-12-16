@@ -1,5 +1,6 @@
 package com.vietphap.backend.common;
 
+import com.vietphap.backend.model.dto.response.ApiResponse;
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -8,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class HealthController {
 
     @GetMapping("/api/health")
-    public Map<String, String> health() {
-        return Map.of("status", "ok");
+    public ApiResponse<Map<String, String>> health() {
+        return ApiResponse.ok(Map.of("status", "ok"));
     }
 }

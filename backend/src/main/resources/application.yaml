@@ -20,3 +20,12 @@ management:
   endpoint:
     health:
       show-details: never
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+  jwt:
+    access-token-expiration: 15m
+    refresh-token-expiration: 14d
+    cookie-secure: false
